@@ -6,3 +6,10 @@ class TbillQuote(BaseModel):
     discount_rate: float
     true_yield: float
     price: float
+
+
+class MarketQuote(TbillQuote):
+    auction_date: str
+    face: float
+    consideration: float
+    discount: float

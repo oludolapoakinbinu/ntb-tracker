@@ -77,6 +77,10 @@ def latest_auctions(rows: list[dict]) -> list[dict]:
     return picked
 
 
+def latest_for(rows: list[dict], tenor: int) -> dict | None:
+    return next((row for row in rows if row["tenor"] == tenor), None)
+
+
 def fetch_auctions() -> list[dict]:
     response = httpx2.get(CBN_NTB_URL, timeout=30)
     response.raise_for_status()
